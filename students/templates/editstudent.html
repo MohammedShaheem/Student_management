@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Edit Student</title>
+        <meta name="description" content="Edit student information">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                padding: 40px 20px;
+            }
+
+            .container {
+                max-width: 600px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                padding: 40px;
+            }
+
+            h2 {
+                color: #2d3748;
+                font-size: 2.5rem;
+                margin-bottom: 30px;
+                text-align: center;
+                font-weight: 700;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .error-list {
+                background: #fff5f5;
+                border: 2px solid #fc8181;
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 25px;
+                list-style: none;
+            }
+
+            .error-list li {
+                color: #c53030;
+                padding: 8px 0;
+                font-weight: 500;
+                position: relative;
+                padding-left: 25px;
+            }
+
+            .error-list li::before {
+                content: "⚠";
+                position: absolute;
+                left: 0;
+                font-size: 1.2rem;
+            }
+
+            .back-button {
+                display: inline-block;
+                margin-bottom: 25px;
+                padding: 10px 20px;
+                background: #e2e8f0;
+                color: #4a5568;
+                border: none;
+                border-radius: 8px;
+                font-size: 0.95rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                text-decoration: none;
+            }
+
+            .back-button:hover {
+                background: #cbd5e0;
+                transform: translateX(-3px);
+            }
+
+            form {
+                margin-top: 30px;
+            }
+
+            .form-group {
+                margin-bottom: 25px;
+            }
+
+            label {
+                display: block;
+                color: #2d3748;
+                font-weight: 600;
+                margin-bottom: 8px;
+                font-size: 1rem;
+            }
+
+            input[type="text"] {
+                width: 100%;
+                padding: 15px;
+                border: 2px solid #e2e8f0;
+                border-radius: 10px;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+                background: #f7fafc;
+                color: #2d3748;
+            }
+
+            input[type="text"]:focus {
+                outline: none;
+                border-color: #667eea;
+                background: white;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 15px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 1.1rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+                margin-top: 10px;
+            }
+
+            .submit-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+            }
+
+            .submit-btn:active {
+                transform: translateY(-1px);
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    padding: 25px;
+                }
+
+                h2 {
+                    font-size: 2rem;
+                }
+
+                input[type="text"],
+                .submit-btn {
+                    font-size: 0.95rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Edit Student Detail</h2>
+            
+            {% if error %}
+                <ul class="error-list">
+                    {% for e in error %}
+                        <li>{{e}}</li>
+                    {%endfor%}
+                </ul>
+            {%endif%}
+
+            <a href={% url 'Home'%}>
+                <button class="back-button">← Back to Home</button>
+            </a>
+
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+                    <input type="text" name="first_name" id="first_name" value="{{student.first_name}}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+                    <input type="text" name="last_name" id="last_name" value="{{student.last_name}}">
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="text" name="age" id="age" value="{{student.age}}">
+                </div>
+
+                <div class="form-group">
+                    <label for="roll_no">Roll Number</label>
+                    <input type="text" name="roll_no" id="roll_no" value="{{student.roll_no}}">
+                </div>
+
+                <button type="submit" class="submit-btn">Save Changes</button>
+            </form>
+        </div>
+    </body>
+</html>

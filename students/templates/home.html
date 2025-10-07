@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Student Management</title>
+        <meta name="description" content="Student list management system">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                padding: 40px 20px;
+            }
+
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                padding: 40px;
+            }
+
+            h2 {
+                color: #2d3748;
+                font-size: 2.5rem;
+                margin-bottom: 30px;
+                text-align: center;
+                font-weight: 700;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .student-list {
+                list-style: none;
+                margin-bottom: 30px;
+            }
+
+            .student-item {
+                background: #f7fafc;
+                border: 2px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 15px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                transition: all 0.3s ease;
+            }
+
+            .student-item:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+                border-color: #667eea;
+            }
+
+            .student-info {
+                flex: 1;
+                color: #2d3748;
+                font-size: 1.1rem;
+            }
+
+            .student-info span {
+                display: inline-block;
+                margin-right: 20px;
+            }
+
+            .student-name {
+                font-weight: 600;
+                color: #667eea;
+            }
+
+            .student-details {
+                color: #4a5568;
+            }
+
+            .actions {
+                display: flex;
+                gap: 10px;
+            }
+
+            button, .add-button {
+                padding: 10px 20px;
+                border: none;
+                border-radius: 8px;
+                font-size: 0.95rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                text-decoration: none;
+                display: inline-block;
+            }
+
+            .edit-btn {
+                background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+                color: white;
+                box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+            }
+
+            .edit-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(72, 187, 120, 0.4);
+            }
+
+            .delete-btn {
+                background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+                color: white;
+                box-shadow: 0 4px 12px rgba(245, 101, 101, 0.3);
+            }
+
+            .delete-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(245, 101, 101, 0.4);
+            }
+
+            .delete-form {
+                display: inline;
+            }
+
+            .add-student-section {
+                text-align: center;
+                padding-top: 20px;
+                border-top: 2px solid #e2e8f0;
+            }
+
+            .add-button {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 15px 40px;
+                font-size: 1.1rem;
+                box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            }
+
+            .add-button:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+            }
+
+            .empty-state {
+                text-align: center;
+                padding: 40px;
+                color: #718096;
+                font-size: 1.1rem;
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    padding: 25px;
+                }
+
+                h2 {
+                    font-size: 2rem;
+                }
+
+                .student-item {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .actions {
+                    margin-top: 15px;
+                    width: 100%;
+                }
+
+                button, .add-button {
+                    flex: 1;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Student's List</h2>
+            
+            <ul class="student-list">
+                {%for i in data%}
+                    <li class="student-item">
+                        <div class="student-info">
+                            <span class="student-name">{{i.first_name}} {{i.last_name}}</span>
+                            <span class="student-details">Age: {{i.age}}</span>
+                            <span class="student-details">Roll No: {{i.roll_no}}</span>
+                        </div>
+                        
+                        <div class="actions">
+                            <a href={% url 'edit' i.id%}>
+                                <button class="edit-btn">Edit</button>
+                            </a>
+
+                            <form action={% url 'delete' i.id %} method="post" class="delete-form">
+                                {% csrf_token %}
+                                <button class="delete-btn" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </li>
+                {% empty %}
+                    <div class="empty-state">
+                        No students found. Add your first student to get started!
+                    </div>
+                {% endfor %}
+            </ul>
+
+            <div class="add-student-section">
+                <a href={%url 'add' %} class="add-button">+ Add New Student</a>
+            </div>
+        </div>
+    </body>
+</html>
